@@ -6,7 +6,8 @@ identical query workloads, then reports the results honestly — including
 where CognoDB loses.
 
 > **TL;DR:** Jump to [Results](#5-results) for the numbers, or read the
-> [companion article](docs/BLOG_POST.md) for the human-readable version.
+> [companion article](docs/BLOG_POST.md) for the human-readable version, or
+> the [published LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7497063304541143040/).
 
 ---
 
