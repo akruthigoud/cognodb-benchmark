@@ -12,32 +12,34 @@ instance: **resources**. Pit a burstable 0.5-vCPU free tier against a paid
 benchmark, it's a hardware benchmark wearing a database's name.
 
 So we did it differently. We took **CognoDB Cloud's free tier** — 0.5
-vCPU (burstable), 256 MB RAM, 1 GB disk — and found the smallest available
-tier of four other managed graph platforms to match it as closely as each
-provider's pricing page allows: **Neo4j AuraDB Free, Memgraph Cloud,
-ArangoDB Oasis, and TigerGraph Cloud**. Same dataset. Same queries (or the
-closest logical equivalent in each platform's query language). Same client
-machine. Same region, where the providers allowed it.
+vCPU (burstable), 256 MB RAM, 1 GB disk — and benchmarked it against three
+other graph platforms matched as closely as possible to that same hardware
+envelope: **Memgraph, ArangoDB, and TigerGraph Cloud**. Same dataset. Same
+queries (or the closest logical equivalent in each platform's query
+language). Same client machine. We also attempted Neo4j AuraDB Free but
+excluded it after its free-tier instance couldn't be brought to a stable
+authenticated state within our testing window — documented honestly rather
+than papered over.
 
 Full code, raw results, and the exact resource specs of every instance are
 in the repo — nothing here is asserted without a script you can re-run
-yourself: **[github.com/&lt;you&gt;/cognodb-benchmark](#)**
+yourself: **[github.com/akruthigoud/cognodb-benchmark](https://github.com/akruthigoud/cognodb-benchmark)**
 
 ## The setup, in short
 
-- **Dataset:** a ~250k-relationship slice of Stanford's [SNAP soc-Pokec social
-  network](https://snap.stanford.edu/data/soc-Pokec.html), loaded identically
-  into all five platforms.
+- **Dataset:** a ~250k-relationship, 111,754-node slice of Stanford's
+  [SNAP soc-Pokec social network](https://snap.stanford.edu/data/soc-Pokec.html),
+  loaded identically into all four platforms.
 - **Workloads:** ingest throughput, 1/2/3-hop traversals, point + filtered
   lookups, aggregation, and a concurrent mixed read/write test at 1, 10, and
   40 clients — each read workload run 100+ times after warm-up, reporting
   p50/p95, not just averages.
 - **Fairness:** every platform's advertised specs are printed in the
-  README, including the two places (Aura's node/relationship cap instead of
-  a memory cap; Oasis and TG Cloud's fixed minimum instance sizes) where
-  perfect byte-for-byte parity with CognoDB's tier wasn't available from the
-  provider — we used the smallest tier offered and documented the gap rather
-  than hiding it.
+  README. Memgraph and ArangoDB ended up running in locally-hosted,
+  resource-capped Docker containers rather than their own cloud free tiers
+  after hitting free-trial/billing walls during setup — a real limitation
+  on cloud-vs-cloud fairness that's called out explicitly rather than
+  hidden (see the repo's caveats section).
 
 ## What we found
 
@@ -73,7 +75,7 @@ each platform ran, and the raw JSON behind every number above — is in the
 public repo. Free-tier accounts take about fifteen minutes to set up;
 `python scripts/run_benchmark.py --all` does the rest.
 
-**Repo:** github.com/&lt;you&gt;/cognodb-benchmark
+**Repo:** [github.com/akruthigoud/cognodb-benchmark](https://github.com/akruthigoud/cognodb-benchmark)
 
 If you spot a methodology gap or want to add a sixth platform, PRs are
 welcome — that's the point of publishing the harness, not just the numbers.
