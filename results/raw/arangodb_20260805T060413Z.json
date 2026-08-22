@@ -1,0 +1,10 @@
+{
+  "platform": "arangodb",
+  "label": "ArangoDB Oasis",
+  "advertised_specs": "Smallest Oasis sizing (0.5 vCPU / 256 MB class)",
+  "timestamp": "2026-08-05T06:03:55Z",
+  "errors": [
+    "Can't connect to host(s) within limit (3)"
+  ],
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/run_benchmark.py\", line 107, in run_one_platform\n    adapter.connect()\n    ~~~~~~~~~~~~~~~^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/adapters/arango_adapter.py\", line 27, in connect\n    if not sys_db.has_database(self._db_name):\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/arango/database.py\", line 1421, in has_database\n    return self._execute(request, response_handler)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/arango/api.py\", line 74, in _execute\n    return self._executor.execute(request, response_handler)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/arango/executor.py\", line 66, in execute\n    resp = self._conn.send_request(request)\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/arango/connection.py\", line 323, in send_request\n    return self.process_request(host_index, request, auth=self._auth)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/arango/connection.py\", line 190, in process_request\n    raise ConnectionAbortedError(\n        f\"Can't connect to host(s) within limit ({self._host_resolver.max_tries})\"\n    )\nConnectionAbortedError: Can't connect to host(s) within limit (3)\n"
+}

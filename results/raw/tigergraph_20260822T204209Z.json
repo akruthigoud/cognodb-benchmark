@@ -1,0 +1,11 @@
+{
+  "platform": "tigergraph",
+  "label": "TigerGraph Cloud",
+  "advertised_specs": "TG Cloud free-tier Starter Kit VM (smallest available)",
+  "timestamp": "2026-08-22T20:40:44Z",
+  "errors": [
+    "Graph 'benchmark' does not exist.\nError: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists."
+  ],
+  "index_query": "N/A \u2014 TigerGraph has no secondary index primitive; region filtered via ACCUM scan",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/run_benchmark.py\", line 116, in run_one_platform\n    load_result = adapter.bulk_load(nodes_csv, edges_csv)\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/adapters/tigergraph_adapter.py\", line 98, in bulk_load\n    self._conn.gsql(LOADING_JOBS_GSQL)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/pyTigerGraph/pyTigerGraphGSQL.py\", line 70, in gsql\n    return _parse_gsql(res, query, graphname=graphname, options=options)\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/pyTigerGraph/common/gsql.py\", line 57, in _parse_gsql\n    check_error(query, ret)\n    ~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/pyTigerGraph/common/gsql.py\", line 40, in check_error\n    raise TigerGraphException(resp)\npyTigerGraph.common.exception.TigerGraphException: Graph 'benchmark' does not exist.\nError: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists.\n"
+}

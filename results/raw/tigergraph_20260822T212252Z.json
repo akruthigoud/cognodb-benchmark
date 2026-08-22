@@ -1,0 +1,115 @@
+{
+  "platform": "tigergraph",
+  "label": "TigerGraph Cloud",
+  "advertised_specs": "TG Cloud free-tier Starter Kit VM (smallest available)",
+  "timestamp": "2026-08-22T21:11:36Z",
+  "errors": [],
+  "index_query": "N/A - TigerGraph has no secondary index primitive; region filtered via ACCUM scan",
+  "load": {
+    "nodes_loaded": 111754,
+    "rels_loaded": 250000,
+    "wall_clock_seconds": 121.43135183300183,
+    "load_method": "pyTigerGraph batch upsertVertices/upsertEdges (batch size 1000)",
+    "nodes_per_sec": 920.3059861648368,
+    "rels_per_sec": 2058.7763886859457
+  },
+  "traversals": {
+    "1hop": {
+      "op": "traversal_1hop",
+      "p50_ms": -1,
+      "p95_ms": -1,
+      "n": 0,
+      "errors": 100,
+      "error_samples": [
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal"
+      ]
+    },
+    "2hop": {
+      "op": "traversal_2hop",
+      "p50_ms": -1,
+      "p95_ms": -1,
+      "n": 0,
+      "errors": 100,
+      "error_samples": [
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal"
+      ]
+    },
+    "3hop": {
+      "op": "traversal_3hop",
+      "p50_ms": -1,
+      "p95_ms": -1,
+      "n": 0,
+      "errors": 100,
+      "error_samples": [
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal",
+        "404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/query/benchmark/traversal"
+      ]
+    }
+  },
+  "point_lookup": {
+    "op": "point_lookup",
+    "p50_ms": 300.80037500010803,
+    "p95_ms": 312.9789545022504,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "filtered_lookup": {
+    "op": "filtered_lookup",
+    "p50_ms": 287.4390620017948,
+    "p95_ms": 342.52777564906864,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "aggregation": {
+    "op": "aggregation",
+    "p50_ms": 293.3615415022359,
+    "p95_ms": 335.4868146016088,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "mixed_workload": [
+    {
+      "concurrency": 1,
+      "ops_per_sec": 0.8666666666666667,
+      "p50_ms": 217.93958300258964,
+      "p95_ms": 307.4046880028618,
+      "total_ops": 121,
+      "errors": 95
+    },
+    {
+      "concurrency": 10,
+      "ops_per_sec": 9.5,
+      "p50_ms": 218.30658299586503,
+      "p95_ms": 223.57249180058716,
+      "total_ops": 1358,
+      "errors": 1073
+    },
+    {
+      "concurrency": 40,
+      "ops_per_sec": 34.166666666666664,
+      "p50_ms": 225.42049999901792,
+      "p95_ms": 245.01689999742666,
+      "total_ops": 5225,
+      "errors": 4200
+    }
+  ],
+  "footprint": {
+    "stored_size_bytes": null,
+    "memory_bytes": null,
+    "notes": "Not observable via REST on TG Cloud free tier"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "platform": "memgraph",
+  "label": "Memgraph Cloud",
+  "advertised_specs": "0.5 vCPU, 256 MB RAM, 1 GB disk (matched to CognoDB tier)",
+  "timestamp": "2026-08-22T19:11:32Z",
+  "errors": [],
+  "index_query": "CREATE INDEX user_region_idx IF NOT EXISTS FOR (u:User) ON (u.region)",
+  "load": {
+    "nodes_loaded": 111754,
+    "rels_loaded": 250000,
+    "wall_clock_seconds": 2.958319625002332,
+    "load_method": "driver-batched UNWIND (batch size 2000)",
+    "nodes_per_sec": 37776.17504731657,
+    "rels_per_sec": 84507.43384423951
+  },
+  "traversals": {
+    "1hop": {
+      "op": "traversal_1hop",
+      "p50_ms": 0.23191650325316004,
+      "p95_ms": 0.3989190488937311,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "2hop": {
+      "op": "traversal_2hop",
+      "p50_ms": 0.2292079989274498,
+      "p95_ms": 0.612029496551257,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "3hop": {
+      "op": "traversal_3hop",
+      "p50_ms": 0.237666998145869,
+      "p95_ms": 1.0482788507942693,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    }
+  },
+  "point_lookup": {
+    "op": "point_lookup",
+    "p50_ms": 0.24493800083291717,
+    "p95_ms": 0.4177375001745531,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "filtered_lookup": {
+    "op": "filtered_lookup",
+    "p50_ms": 1.5473540006496478,
+    "p95_ms": 1.7352874980133492,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "aggregation": {
+    "op": "aggregation",
+    "p50_ms": 13.293416497617727,
+    "p95_ms": 65.13304934815096,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "mixed_workload": [
+    {
+      "concurrency": 1,
+      "ops_per_sec": 2025.8666666666666,
+      "p50_ms": 0.22041700140107423,
+      "p95_ms": 0.3835419993265532,
+      "total_ops": 60776,
+      "errors": 0
+    },
+    {
+      "concurrency": 10,
+      "ops_per_sec": 1402.7666666666667,
+      "p50_ms": 2.0900419985991903,
+      "p95_ms": 66.9220793992281,
+      "total_ops": 42083,
+      "errors": 0
+    },
+    {
+      "concurrency": 40,
+      "ops_per_sec": 1405.0333333333333,
+      "p50_ms": 9.57520800147904,
+      "p95_ms": 87.368354001228,
+      "total_ops": 42151,
+      "errors": 0
+    }
+  ],
+  "footprint": {
+    "stored_size_bytes": null,
+    "memory_bytes": null,
+    "notes": "Not observable via Bolt driver on this platform's free tier; use platform console/API if it exposes storage metrics."
+  }
+}

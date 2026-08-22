@@ -1,0 +1,21 @@
+# Verified installable & importable together as of Aug 2026.
+# (python-arango and pyTigerGraph don't declare all their runtime deps
+# correctly in some environments, so the transitive deps below are pinned
+# explicitly rather than left to pip's resolver.)
+
+neo4j==6.2.0
+python-arango==8.3.3
+pyTigerGraph==2.0.4
+python-dotenv==1.2.2
+PyYAML==6.0.3
+numpy==2.5.1
+matplotlib==3.11.1
+tqdm==4.70.0
+requests==2.34.2
+
+# transitive dependencies that python-arango / pyTigerGraph need at import
+# time but do not always pull in automatically:
+requests-toolbelt==1.0.0
+aiohttp==3.14.3
+httpx==0.28.1
+PyJWT>=2.10.0

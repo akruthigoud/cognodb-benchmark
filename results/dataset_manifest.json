@@ -1,0 +1,8 @@
+{
+  "source": "SNAP soc-Pokec (https://snap.stanford.edu/data/soc-Pokec.html)",
+  "target_relationships_requested": 250000,
+  "relationships_kept": 250000,
+  "nodes_kept": 111754,
+  "seed": 42,
+  "sampling_method": "first-N-nodes-by-appearance + both-endpoints-survive edge filter"
+}

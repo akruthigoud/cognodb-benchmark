@@ -1,0 +1,97 @@
+{
+  "platform": "arangodb",
+  "label": "ArangoDB Oasis",
+  "advertised_specs": "Smallest Oasis sizing (0.5 vCPU / 256 MB class)",
+  "timestamp": "2026-08-22T19:24:17Z",
+  "errors": [],
+  "index_query": "",
+  "load": {
+    "nodes_loaded": 111754,
+    "rels_loaded": 250000,
+    "wall_clock_seconds": 6.341129041997192,
+    "load_method": "python-arango insert_many bulk batches (batch size 2000)",
+    "nodes_per_sec": 17623.675414875666,
+    "rels_per_sec": 39425.15573240257
+  },
+  "traversals": {
+    "1hop": {
+      "op": "traversal_1hop",
+      "p50_ms": 0.783437499194406,
+      "p95_ms": 1.3777577005384956,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "2hop": {
+      "op": "traversal_2hop",
+      "p50_ms": 0.9517290018266067,
+      "p95_ms": 1.407531248696614,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "3hop": {
+      "op": "traversal_3hop",
+      "p50_ms": 1.7163960001198575,
+      "p95_ms": 20.069318751120562,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    }
+  },
+  "point_lookup": {
+    "op": "point_lookup",
+    "p50_ms": 1.771000497683417,
+    "p95_ms": 2.675897895824164,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "filtered_lookup": {
+    "op": "filtered_lookup",
+    "p50_ms": 3.0592499970225617,
+    "p95_ms": 3.8714725993486354,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "aggregation": {
+    "op": "aggregation",
+    "p50_ms": 13.069625001662644,
+    "p95_ms": 67.32872355023574,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "mixed_workload": [
+    {
+      "concurrency": 1,
+      "ops_per_sec": 342.9,
+      "p50_ms": 2.902374995755963,
+      "p95_ms": 4.320017105055738,
+      "total_ops": 10287,
+      "errors": 0
+    },
+    {
+      "concurrency": 10,
+      "ops_per_sec": 2582.3333333333335,
+      "p50_ms": 3.013374996953644,
+      "p95_ms": 5.702947948520888,
+      "total_ops": 77470,
+      "errors": 0
+    },
+    {
+      "concurrency": 40,
+      "ops_per_sec": 2532.4333333333334,
+      "p50_ms": 12.868625002738554,
+      "p95_ms": 36.358641796687124,
+      "total_ops": 75973,
+      "errors": 0
+    }
+  ],
+  "footprint": {
+    "stored_size_bytes": null,
+    "memory_bytes": null,
+    "notes": "From collection().statistics()"
+  }
+}

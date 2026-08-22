@@ -1,0 +1,48 @@
+python-dotenv could not parse statement starting at line 5
+
+=== TigerGraph Cloud ===
+  connected. wiping existing data...
+Dropping all, about 1 minute ...
+Abort all active loading jobs
+Skip resetting GPE as graph store is empty.
+Stopping RESTPP
+Successfully stopped RESTPP in 4.656 seconds
+Resetting KAFKACONN KAFKASTRM-LL...
+Successfully reset KAFKACONN KAFKASTRM-LL.
+Starting GPE GSE RESTPP
+Successfully started GPE GSE RESTPP in 0.099 seconds
+Everything is dropped.
+  creating indexes...
+  bulk loading dataset (this is the ingest-throughput measurement)...
+Encountered " <IDENTIFIER> "ING "" at line 2, column 76.
+Was expecting one of:
+    ")" ...
+    "default" ...
+    "nullable" ...
+    "primary" ...
+    
+Error: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists.
+Error: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists.
+Error: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists.
+Error: Currently not using any graphs! Please use 'USE GRAPH' command to switch to a graph. Create a graph if no graph exists.
+
+  !! ERROR on tigergraph: 404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/graph/benchmark
+Traceback (most recent call last):
+  File "/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/run_benchmark.py", line 116, in run_one_platform
+    load_result = adapter.bulk_load(nodes_csv, edges_csv)
+  File "/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/adapters/tigergraph_adapter.py", line 121, in bulk_load
+    self._conn.upsertVertices("User", batch)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/pyTigerGraph/pyTigerGraphVertex.py", line 366, in upsertVertices
+    ret = self._req("POST", self.restppUrl + "/graph/" +
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    self.graphname, data=data, headers=headers)[0]["accepted_vertices"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/pyTigerGraph/pyTigerGraphBase.py", line 264, in _req
+    res.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/zapcomadmin/Desktop/cognodb-benchmark/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://tg-d7cf9433-d46b-46fd-bcc3-1e6d59e932d3.tg-2635877100.i.tgcloud.io:443/restpp/graph/benchmark
+
+  -> wrote results/raw/tigergraph_20260822T205617Z.json

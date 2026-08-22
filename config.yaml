@@ -1,0 +1,61 @@
+# CognoDB Benchmark — platform & workload configuration
+# Secrets are NOT stored here — every `env:` value below names an
+# environment variable that must be set in your local .env file.
+
+dataset:
+  csv_dir: "data/prepared"
+  target_relationships: 250000
+  seed: 42                     # fixed RNG seed for start-node sampling
+
+workloads:
+  warmup_iterations: 20
+  read_iterations: 100         # >=100 per read workload, per assignment spec
+  traversal_hops: [1, 2, 3]
+  mixed_workload:
+    concurrency_levels: [1, 10, 40]
+    duration_seconds: 30
+    read_write_ratio: 0.8       # 80% reads / 20% writes
+  random_start_node_count: 200  # pool of start nodes traversals are drawn from
+
+platforms:
+  cognodb:
+    label: "CognoDB Cloud"
+    adapter: bolt
+    uri_env: COGNODB_URI            # bolt+s://<instance>.databases.cognodb.cloud
+    user_env: COGNODB_USER          # cognodb
+    password_env: COGNODB_PASSWORD
+    advertised_specs: "0.5 vCPU (burstable), 256 MB RAM, 1 GB disk"
+
+  neo4j_aura:
+    label: "Neo4j AuraDB Free"
+    adapter: bolt
+    uri_env: AURA_URI               # neo4j+s://<instance>.databases.neo4j.io
+    user_env: AURA_USER
+    password_env: AURA_PASSWORD
+    advertised_specs: "Shared vCPU, 1GB RAM cap, 200k node / 400k rel cap (free tier)"
+
+  memgraph:
+    label: "Memgraph Cloud"
+    adapter: bolt
+    uri_env: MEMGRAPH_URI           # bolt://<host>:7687
+    user_env: MEMGRAPH_USER
+    password_env: MEMGRAPH_PASSWORD
+    advertised_specs: "0.5 vCPU, 256 MB RAM, 1 GB disk (matched to CognoDB tier)"
+
+  arangodb:
+    label: "ArangoDB Oasis"
+    adapter: arango
+    uri_env: ARANGO_URI              # https://<instance>.arangodb.cloud:8529
+    user_env: ARANGO_USER
+    password_env: ARANGO_PASSWORD
+    db_name_env: ARANGO_DB
+    advertised_specs: "Smallest Oasis sizing (0.5 vCPU / 256 MB class)"
+
+  tigergraph:
+    label: "TigerGraph Cloud"
+    adapter: tigergraph
+    host_env: TG_HOST                # https://<subdomain>.i.tgcloud.io
+    user_env: TG_USER
+    password_env: TG_PASSWORD
+    graph_name_env: TG_GRAPH
+    advertised_specs: "TG Cloud free-tier Starter Kit VM (smallest available)"

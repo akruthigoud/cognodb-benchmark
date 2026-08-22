@@ -1,0 +1,97 @@
+{
+  "platform": "tigergraph",
+  "label": "TigerGraph Cloud",
+  "advertised_specs": "TG Cloud free-tier Starter Kit VM (smallest available)",
+  "timestamp": "2026-08-22T21:31:03Z",
+  "errors": [],
+  "index_query": "N/A - TigerGraph has no secondary index primitive; region filtered via ACCUM scan",
+  "load": {
+    "nodes_loaded": 111754,
+    "rels_loaded": 250000,
+    "wall_clock_seconds": 110.22926712500339,
+    "load_method": "pyTigerGraph batch upsertVertices/upsertEdges (batch size 1000)",
+    "nodes_per_sec": 1013.8323778680984,
+    "rels_per_sec": 2268.000201040004
+  },
+  "traversals": {
+    "1hop": {
+      "op": "traversal_1hop",
+      "p50_ms": 270.3800624985888,
+      "p95_ms": 308.42071874794783,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "2hop": {
+      "op": "traversal_2hop",
+      "p50_ms": 273.95112549857004,
+      "p95_ms": 308.668116701665,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    },
+    "3hop": {
+      "op": "traversal_3hop",
+      "p50_ms": 250.22799949874752,
+      "p95_ms": 309.3897098005982,
+      "n": 100,
+      "errors": 0,
+      "error_samples": []
+    }
+  },
+  "point_lookup": {
+    "op": "point_lookup",
+    "p50_ms": 280.4537500014703,
+    "p95_ms": 309.067427703485,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "filtered_lookup": {
+    "op": "filtered_lookup",
+    "p50_ms": 251.84831249862327,
+    "p95_ms": 308.7048729456001,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "aggregation": {
+    "op": "aggregation",
+    "p50_ms": 284.42139600156224,
+    "p95_ms": 317.16926700355543,
+    "n": 100,
+    "errors": 0,
+    "error_samples": []
+  },
+  "mixed_workload": [
+    {
+      "concurrency": 1,
+      "ops_per_sec": 3.6666666666666665,
+      "p50_ms": 271.222437502729,
+      "p95_ms": 311.9397123486124,
+      "total_ops": 110,
+      "errors": 0
+    },
+    {
+      "concurrency": 10,
+      "ops_per_sec": 43.53333333333333,
+      "p50_ms": 222.55056249923655,
+      "p95_ms": 234.62340624973876,
+      "total_ops": 1306,
+      "errors": 0
+    },
+    {
+      "concurrency": 40,
+      "ops_per_sec": 156.06666666666666,
+      "p50_ms": 234.439479001594,
+      "p95_ms": 318.4197791473706,
+      "total_ops": 4682,
+      "errors": 0
+    }
+  ],
+  "footprint": {
+    "stored_size_bytes": null,
+    "memory_bytes": null,
+    "notes": "Not observable via REST on TG Cloud free tier"
+  }
+}

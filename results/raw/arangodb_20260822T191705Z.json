@@ -1,0 +1,11 @@
+{
+  "platform": "arangodb",
+  "label": "ArangoDB Oasis",
+  "advertised_specs": "Smallest Oasis sizing (0.5 vCPU / 256 MB class)",
+  "timestamp": "2026-08-22T19:17:05Z",
+  "errors": [
+    "Collection.insert_many() got an unexpected keyword argument 'batch_size'"
+  ],
+  "index_query": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/run_benchmark.py\", line 116, in run_one_platform\n    load_result = adapter.bulk_load(nodes_csv, edges_csv)\n  File \"/Users/zapcomadmin/Desktop/cognodb-benchmark/scripts/adapters/arango_adapter.py\", line 65, in bulk_load\n    result = users.insert_many(node_docs, batch_size=2000)\nTypeError: Collection.insert_many() got an unexpected keyword argument 'batch_size'\n"
+}
