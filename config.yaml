@@ -9,7 +9,7 @@ dataset:
 
 workloads:
   warmup_iterations: 20
-  read_iterations: 100         # >=100 per read workload, per assignment spec
+  read_iterations: 100         # >=100 per read workload
   traversal_hops: [1, 2, 3]
   mixed_workload:
     concurrency_levels: [1, 10, 40]
